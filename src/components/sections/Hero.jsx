@@ -1,4 +1,4 @@
-import hero from "../../assets/hero.jpg"
+import hero from "../../assets/Hero.jpg"
 import { motion } from "framer-motion"
 
 function Hero() {
