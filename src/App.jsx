@@ -1,25 +1,33 @@
-import Navbar from "./components/layout/Navbar"
-import Footer from "./components/layout/Footer"
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 
-import Hero from "./components/sections/Hero"
-import Explore from "./components/sections/Explore"
-import Stats from "./components/sections/Stats"
-import Moments from "./components/sections/Moments"
+import Layout from "./components/layout/Layout";
 
-import WhatsApp from "./components/ui/WhatsApp"
+import Home from "./pages/Home";
+import Hotels from "./pages/Hotels";
+import Resorts from "./pages/Resorts";
+import Restaurants from "./pages/Restaurants";
+import Packages from "./pages/Packages";
+import Gallery from "./pages/Gallery";
+import About from "./pages/About";
+import Contact from "./pages/Contact";
 
 function App() {
   return (
-    <>
-      <Navbar />
-      <Hero />
-      <Explore />
-      <Stats />
-      <Moments />
-      <Footer />
-      <WhatsApp />
-    </>
-  )
+    <BrowserRouter>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route path="/" element={<Home />} />
+          <Route path="/hotels" element={<Hotels />} />
+          <Route path="/resorts" element={<Resorts />} />
+          <Route path="/restaurants" element={<Restaurants />} />
+          <Route path="/packages" element={<Packages />} />
+          <Route path="/gallery" element={<Gallery />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/contact" element={<Contact />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
+  );
 }
 
-export default App
+export default App;

@@ -1,149 +1,209 @@
-import { useEffect, useState } from "react"
-import { FaBars, FaTimes } from "react-icons/fa"
-
+import { useEffect, useState } from "react";
+import { NavLink } from "react-router-dom";
 import {
+  FaBars,
+  FaTimes,
   FaHome,
   FaHotel,
   FaSuitcaseRolling,
   FaPhoneAlt,
-  FaCompass,
-} from "react-icons/fa"
+} from "react-icons/fa";
+import { MdVilla } from "react-icons/md";
 
-import { MdVilla } from "react-icons/md"
+import logo from "../../assets/logo.png";
+
+const navItems = [
+  {
+    name: "Home",
+    path: "/",
+    icon: <FaHome />,
+  },
+  {
+    name: "Hotels",
+    path: "/hotels",
+    icon: <FaHotel />,
+  },
+  {
+    name: "Resorts",
+    path: "/resorts",
+    icon: <MdVilla />,
+  },
+  {
+    name: "Restaurants",
+    path: "/restaurants",
+    icon: "🍽️",
+  },
+  {
+    name: "Packages",
+    path: "/packages",
+    icon: <FaSuitcaseRolling />,
+  },
+  {
+    name: "Contact",
+    path: "/contact",
+    icon: <FaPhoneAlt />,
+  },
+];
 
 function Navbar() {
-  const [scrolled, setScrolled] = useState(false)
-  const [menuOpen, setMenuOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
+  // Navbar background on scroll
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 50) {
-        setScrolled(true)
-      } else {
-        setScrolled(false)
-      }
-    }
+      setScrolled(window.scrollY > 40);
+    };
 
-    window.addEventListener("scroll", handleScroll)
+    window.addEventListener("scroll", handleScroll);
+
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  // Lock body scroll when mobile menu is open
+  useEffect(() => {
+    document.body.style.overflow = menuOpen ? "hidden" : "auto";
 
     return () => {
-      window.removeEventListener("scroll", handleScroll)
-    }
-  }, [])
+      document.body.style.overflow = "auto";
+    };
+  }, [menuOpen]);
+
+  // Close menu using Escape key
+  useEffect(() => {
+    const handleEscape = (e) => {
+      if (e.key === "Escape") {
+        setMenuOpen(false);
+      }
+    };
+
+    window.addEventListener("keydown", handleEscape);
+
+    return () => window.removeEventListener("keydown", handleEscape);
+  }, []);
 
   return (
     <nav
-      className={`fixed top-0 left-0 w-full z-50 flex items-center justify-between px-8 py-5 transition-all duration-300 ${
+      className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 ${
         scrolled
-          ? "bg-black/70 backdrop-blur-md shadow-lg"
+          ? "bg-black/80 backdrop-blur-xl shadow-xl"
           : "bg-transparent"
       }`}
     >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
 
-      {/* Logo */}
-      <h1 className="flex items-center gap-3 text-4xl font-extrabold tracking-wide">
+        {/* ================= Logo ================= */}
 
-        <FaCompass className="text-yellow-400" />
+        <NavLink
+          to="/"
+          onClick={() => setMenuOpen(false)}
+          className="flex items-center gap-3"
+        >
+          <img
+            src={logo}
+            alt="Ghumakkad Logo"
+            className="h-11 sm:h-12 md:h-14 w-auto object-contain"
+          />
 
-        <span className="bg-gradient-to-r from-yellow-300 to-orange-500 bg-clip-text text-transparent">
-          Ghumakkad
-        </span>
+          <span className="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-yellow-300 via-yellow-400 to-orange-500 bg-clip-text text-transparent">
+            Ghumakkad
+          </span>
+        </NavLink>
 
-      </h1>
+        {/* ============== Desktop Menu ============== */}
 
-      {/* Mobile Menu Button */}
-      <button
-      className="md:hidden text-2xl text-white"
-      onClick={() => setMenuOpen(!menuOpen)}
-      >
-     {menuOpen ? <FaTimes /> : <FaBars />}
-     </button>
-      
-      {/* Nav Links */}
-      <ul className="hidden md:flex gap-8 font-medium items-center">
+        <ul className="hidden md:flex items-center gap-8">
 
-      <a
-      href="#home"
-      className="flex items-center gap-2 cursor-pointer text-white hover:text-yellow-300 transition"
-      >
-     <FaHome />
-     Home
-     </a>
+          {navItems.map((item) => (
 
-        <li className="flex items-center gap-2 cursor-pointer text-white hover:text-yellow-300 transition">
-          <FaHotel />
-          Hotels
-        </li>
+            <li key={item.path}>
 
-        <li className="flex items-center gap-2 cursor-pointer text-white hover:text-yellow-300 transition">
-          <MdVilla />
-          Resorts
-        </li>
+              <NavLink
+                to={item.path}
+                className={({ isActive }) =>
+                  `relative flex items-center gap-2 font-medium transition-all duration-300
 
-        <li className="flex items-center gap-2 cursor-pointer text-white hover:text-yellow-300 transition">
-          <FaSuitcaseRolling />
-          Packages
-        </li>
+                  ${
+                    isActive
+                      ? "text-yellow-400"
+                      : "text-white hover:text-yellow-300"
+                  }
 
-        <a
-         href="#contact"
-         className="flex items-center gap-2 cursor-pointer text-white hover:text-yellow-300 transition"
-         >
-         <FaPhoneAlt />
-         Contact
-        </a>
+                  after:absolute
+                  after:left-0
+                  after:-bottom-2
+                  after:h-[2px]
+                  after:bg-yellow-400
+                  after:transition-all
+                  after:duration-300
 
-      </ul>
+                  ${
+                    isActive
+                      ? "after:w-full"
+                      : "after:w-0 hover:after:w-full"
+                  }
+                  `
+                }
+              >
+                <span>{item.icon}</span>
 
-       {/* Mobile Menu */}
-      {menuOpen && (
-        <div className="absolute top-full left-0 w-full bg-black/95 backdrop-blur-md flex flex-col items-center gap-6 py-8 md:hidden">
+                <span>{item.name}</span>
 
-          <a
-            href="#home"
-            className="text-white hover:text-yellow-300 transition"
+              </NavLink>
+
+            </li>
+
+          ))}
+
+        </ul>
+
+        {/* ============ Mobile Button ============ */}
+
+        <button
+          onClick={() => setMenuOpen(!menuOpen)}
+          aria-label="Toggle Menu"
+          className="md:hidden text-white text-3xl transition-transform duration-300 hover:scale-110"
+        >
+          {menuOpen ? <FaTimes /> : <FaBars />}
+        </button>
+
+      </div>
+
+      {/* ================= Mobile Menu ================= */}
+
+      <div
+        className={`fixed top-20 left-0 w-full h-[calc(100vh-80px)]
+        bg-black/95 backdrop-blur-xl
+        flex flex-col justify-center items-center
+        gap-8
+        md:hidden
+        transition-all duration-500
+
+        ${
+          menuOpen
+            ? "opacity-100 visible translate-y-0"
+            : "opacity-0 invisible -translate-y-10"
+        }`}
+      >        {navItems.map((item) => (
+          <NavLink
+            key={item.path}
+            to={item.path}
             onClick={() => setMenuOpen(false)}
+            className={({ isActive }) =>
+              `flex items-center gap-3 text-2xl font-semibold transition-all duration-300 ${
+                isActive
+                  ? "text-yellow-400 scale-105"
+                  : "text-white hover:text-yellow-300 hover:scale-105"
+              }`
+            }
           >
-            Home
-          </a>
-
-          <a
-            href="#stays"
-            className="text-white hover:text-yellow-300 transition"
-            onClick={() => setMenuOpen(false)}
-          >
-            Hotels
-          </a>
-
-          <a
-            href="#stays"
-            className="text-white hover:text-yellow-300 transition"
-            onClick={() => setMenuOpen(false)}
-          >
-            Resorts
-          </a>
-
-          <a
-            href="#stays"
-            className="text-white hover:text-yellow-300 transition"
-            onClick={() => setMenuOpen(false)}
-          >
-            Packages
-          </a>
-
-          <a
-            href="#contact"
-            className="text-white hover:text-yellow-300 transition"
-            onClick={() => setMenuOpen(false)}
-          >
-            Contact
-          </a>
-
-        </div>
-      )}
+            <span className="text-3xl">{item.icon}</span>
+            <span>{item.name}</span>
+          </NavLink>
+        ))}
+      </div>
     </nav>
-    
-  )
+  );
 }
 
-export default Navbar
+export default Navbar;
